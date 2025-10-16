@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Form đăng ký thông tin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        label {
+            display: inline-block;
+            width: 150px;
+            margin-bottom: 5px;
+        }
+        input {
+            margin-bottom: 8px;
+            padding: 4px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 5px 10px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h3>Câu 9. Form đăng ký thông tin người dùng</h3>
+
+    <form id="infoForm">
+        <label>Họ và tên:</label>
+        <input type="text" id="name"><br>
+
+        <label>Email:</label>
+        <input type="text" id="email"><br>
+
+        <label>Ngày sinh:</label>
+        <input type="text" id="birthday" placeholder="mm/dd/yyyy"><br>
+
+        <label>Địa chỉ:</label>
+        <input type="text" id="address"><br>
+
+        <label>Zip code:</label>
+        <input type="text" id="zip"><br>
+
+        <button type="button" id="finish">Finish</button>
+        <button type="button" id="clear">Clear</button>
+
+        <p class="error" id="errorMsg"></p>
+    </form>
+
+    <script>
+        const name = document.getElementById("name");
+        const email = document.getElementById("email");
+        const birthday = document.getElementById("birthday");
+        const address = document.getElementById("address");
+        const zip = document.getElementById("zip");
+        const errorMsg = document.getElementById("errorMsg");
+
+        document.getElementById("clear").onclick = function() {
+            name.value = "";
+            email.value = "";
+            birthday.value = "";
+            address.value = "";
+            zip.value = "";
+            errorMsg.textContent = "";
+        };
+
+        document.getElementById("finish").onclick = function() {
+            errorMsg.textContent = ""; 
+
+            
+            if (!name.value || !email.value || !birthday.value || !address.value || !zip.value) {
+                errorMsg.textContent = "⚠️ Tất cả các trường đều phải nhập!";
+                return;
+            }
+
+            
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email.value)) {
+                errorMsg.textContent = "⚠️ Email không hợp lệ!";
+                return;
+            }
+
+           
+            const datePattern = /^(0?[1-9]|1[0-2])[\/\-](0?[1-9]|[12]\d|3[01])[\/\-]\d{4}$/;
+            if (!datePattern.test(birthday.value)) {
+                errorMsg.textContent = "⚠️ Ngày sinh phải theo dạng mm/dd/yyyy!";
+                return;
+            }
+
+          
+            const inputDate = new Date(birthday.value);
+            const today = new Date();
+            if (inputDate > today) {
+                errorMsg.textContent = "⚠️ Ngày sinh không được lớn hơn hiện tại!";
+                return;
+            }
+
+            const zipPattern = /^\d{5}$/;
+            if (!zipPattern.test(zip.value)) {
+                errorMsg.textContent = "⚠️ Zip code phải gồm đúng 5 chữ số!";
+                return;
+            }
+
+            alert("✅ Dữ liệu hợp lệ! Gửi thành công.");
+        };
+    </script>
+</body>
+</html>

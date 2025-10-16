@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Insert row in a table - w3resource</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#insertBtn").click(function(){
+                $("#sampleTable").append("<tr> <td>new 1</td> <td>new 2</td> </tr>");
+            });
+        });
+    </script>
+</head>
+<body>
+    <table id="sampleTable" border="1">
+        <tr>
+            <td>Row1 cell1</td>
+            <td>Row1 cell2</td>
+        </tr>
+        <tr>
+            <td>Row2 cell1</td>
+            <td>Row2 cell2</td>
+        </tr>
+    </table>
+    <br>
+    <input id="insertBtn" type="button" onclick="insert_Row()" value="Insert row">
+</body>
+</html>

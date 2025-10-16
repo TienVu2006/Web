@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Toggle Theme Sáng/Tối</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        /* --- CSS cho Nút Toggle --- */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+        }
+        .theme-switch {
+            display: inline-block;
+            height: 34px;
+            position: relative;
+            width: 60px;
+            margin-right: 10px;
+        }
+        .theme-switch input {
+            display: none;
+        }
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+        }
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 26px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 26px;
+        }
+        input:checked + .slider {
+            background-color: #66bb6a; 
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .slider.round {
+            border-radius: 34px;
+        }
+        .slider.round:before {
+            border-radius: 50%;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        body.light-theme {
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        body.dark-theme {
+            background-color: #333333;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <h1>Chuyển đổi Theme Sáng/Tối</h1>
+    <p>Sử dụng nút toggle ở góc trên bên phải để thay đổi giao diện.</p>
+    <p>Đây là một đoạn văn bản mẫu để bạn thấy sự thay đổi màu sắc.</p>
+
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="theme-toggle">
+            <input type="checkbox" id="theme-toggle" />
+            <div class="slider round"></div>
+        </label>
+        <span id="theme-status">Off</span>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+
+            $('#theme-toggle').on('change', function() {
+
+                if ($(this).is(':checked')) {
+                    // Chuyển sang Theme Sáng
+                    $('body').removeClass('dark-theme').addClass('light-theme');
+                    $('#theme-status').text('On');
+                } else {
+
+                    $('body').removeClass('light-theme').addClass('dark-theme');
+                    $('#theme-status').text('Off');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

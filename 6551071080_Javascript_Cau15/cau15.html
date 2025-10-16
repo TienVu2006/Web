@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo Tabs trong jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        .tab-wrapper {
+            width: 600px;
+            border: 1px solid #ccc;
+        }
+
+        .tab {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            background-color: #c8f46b; 
+            overflow: hidden;
+        }
+
+        .tab li {
+            float: left;
+        }
+
+        .tab li a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            text-transform: uppercase;
+            color: white;
+            background-color: #3399cc; 
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .tab li.active a {
+            background-color: white;
+            color: blue;
+            border-bottom: 1px solid white;
+        }
+
+        .tab-content {
+            clear: both;
+            background-color: white;
+            padding: 15px;
+            border-top: none;
+        }
+
+        .tab-item {
+            display: none;
+        }
+
+        .tab-item.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="tab-wrapper">
+        <ul class="tab">
+            <li class="active"><a href="#tab-main-info">THÔNG TIN CHÍNH</a></li>
+            <li><a href="#tab-image">HÌNH ẢNH</a></li>
+            <li><a href="#tab-seo">SEO</a></li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-item active" id="tab-main-info">
+                Tab thông tin chính
+            </div>
+            <div class="tab-item" id="tab-image">
+                Tab hình ảnh
+            </div>
+            <div class="tab-item" id="tab-seo">
+                Tab SEO
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $(".tab li a").click(function(e) {
+                e.preventDefault(); 
+                $(".tab li").removeClass("active");
+                $(".tab-item").removeClass("active");
+                $(this).parent().addClass("active");
+                const tabID = $(this).attr("href");
+                $(tabID).addClass("active");
+            });
+        });
+    </script>
+</body>
+</html>

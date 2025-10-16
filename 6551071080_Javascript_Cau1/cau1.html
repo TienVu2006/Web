@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>JS DOM paragraph style</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#a").on("click", function(){
+                $("#text").css({
+                    "fontSize": "100px",
+                    "color": "red"
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <p id="text">JavaScript Exercises - w3resource</p>
+    <div>
+        <button id="a">Style</button>
+    </div>
+</body>
+</html>

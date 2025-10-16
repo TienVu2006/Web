@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Máy tính jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        input, button {
+            font-size: 18px;
+            margin: 3px;
+            padding: 5px;
+            width: 60px;
+            text-align: center;
+        }
+        #num1, #num2, #result {
+            width: 80px;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        button {
+            background-color: #eee;
+            border: 1px solid #999;
+            cursor: pointer;
+        }
+        button.active {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h3>Câu 8. Áp dụng DOM và jQuery để tạo một chương trình máy tính</h3>
+    <input type="number" id="num1" placeholder="Số 1">
+    <button class="op" data-op="+">+</button>
+    <button class="op" data-op="-">-</button>
+    <button class="op" data-op="*">x</button>
+    <button class="op" data-op="/">/</button>
+    <button class="op" data-op="^">^</button>
+    <input type="number" id="num2" placeholder="Số 2">
+    =
+    <input type="text" id="result" readonly>
+
+    <script>
+        $(document).ready(function() {
+            $(".op").click(function() {
+
+                $(".op").removeClass("active");
+                $(this).addClass("active");  
+                let a = parseFloat($("#num1").val());
+                let b = parseFloat($("#num2").val());
+                let op = $(this).data("op");
+                let res;
+
+                if (isNaN(a) || isNaN(b)) {
+                    $("#result").val("Lỗi!");
+                    return;
+                }
+                switch (op) {
+                    case "+": res = a + b; break;
+                    case "-": res = a - b; break;
+                    case "*": res = a * b; break;
+                    case "/": res = b !== 0 ? a / b : "∞"; break;
+                    case "^": res = Math.pow(a, b); break;
+                    default: res = "Lỗi";
+                }
+                $("#result").val(res);
+            });
+        });
+    </script>
+</body>
+</html>

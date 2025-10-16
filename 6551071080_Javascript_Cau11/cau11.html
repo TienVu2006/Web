@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hiển thị tên file và phần mở rộng</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        #fileInfo {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Chọn một file để xem thông tin</h2>
+    <input type="file" id="myFile">
+
+    <div id="fileInfo" style="display:none;">
+        <p><strong>Tên file đầy đủ:</strong> <span id="fullName"></span></p>
+        <p><strong>Tên (không có phần mở rộng):</strong> <span id="fileName"></span></p>
+        <p><strong>Phần mở rộng:</strong> <span id="fileExt"></span></p>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#myFile').on('change', function() {
+                const file = this.files[0];
+
+                if (file) {
+                    const fullFileName = file.name;
+                    const lastDotIndex = fullFileName.lastIndexOf('.');
+
+                    if (lastDotIndex !== -1) {
+                        const fileName = fullFileName.substring(0, lastDotIndex);
+                        const fileExtension = fullFileName.substring(lastDotIndex + 1);
+
+                        $('#fullName').text(fullFileName);
+                        $('#fileName').text(fileName);
+                        $('#fileExt').text(fileExtension);
+                    } else {
+                        $('#fullName').text(fullFileName);
+                        $('#fileName').text(fullFileName);
+                        $('#fileExt').text("(Không có)");
+                    }                   
+                    $('#fileInfo').show();
+                } else {
+                    $('#fileInfo').hide();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
